@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toon Tone Unblocked - Play Free Cartoon Color Matching Game Online</title>
+  <meta name="description" content="Play Toon Tone Unblocked full game online for free at school or work. Use HSB sliders to guess the original colors of your favorite cartoon characters. No download required.">
+  <meta name="keywords" content="toon tone unblocked, toon tone game, color matching game, cartoon color game, play toon tone at school, unblocked games">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Toon Tone Unblocked - Play Free Cartoon Color Matching Game">
+  <meta property="og:description" content="Adjust HSB sliders to match the original cartoon character colors. Free online color matching game, unblocked at school.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      user-select: none;
+    }
+    .slider-hue {
+      background: linear-gradient(to right,
+        hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%),
+        hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%));
+    }
+    .slider-sat {
+      background: linear-gradient(to right, #808080, #ff0000);
+    }
+    .slider-bright {
+      background: linear-gradient(to right, #000000, #ffffff);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #e94560;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #e94560;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+    input[type="range"]:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .game-img {
+      filter: none;
+      transition: filter 0.05s linear;
+      pointer-events: none;
+    }
+    .pulse-green {
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .modal-overlay {
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+    .score-fill {
+      transition: width 1s ease-out;
+    }
+  </style>
+</head>
+<body class="text-white font-sans">
+
+  <header class="py-4 px-6 flex items-center justify-between max-w-4xl mx-auto">
+    <h1 class="text-2xl md:text-3xl font-bold tracking-tight">
+      <span class="text-yellow-400">Toon</span> <span class="text-cyan-400">Tone</span> <span class="text-white">Unblocked</span>
+    </h1>
+    <div class="flex items-center gap-2 text-sm">
+      <span class="w-3 h-3 rounded-full bg-green-400 pulse-green inline-block"></span>
+      <span class="text-green-400 font-medium">Unblocked at School</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pb-16">
+
+    <div class="flex justify-between items-center mb-4 text-sm text-gray-300">
+      <span>Round <span id="roundNum" class="text-white font-bold text-lg">1</span> / 10</span>
+      <span>Score: <span id="totalScore" class="text-yellow-400 font-bold text-lg">0</span></span>
+    </div>
+
+    <div class="bg-gray-900/60 rounded-2xl p-4 mb-6 flex items-center justify-center min-h-[280px] md:min-h-[360px]"
+         oncontextmenu="return false;">
+      <img id="gameImg" class="game-img max-h-[340px] w-auto rounded-lg shadow-2xl"
+           src="" alt="Cartoon character to match colors">
+    </div>
+
+    <div id="ad-slot" class="bg-gray-800/50 rounded-lg flex items-center justify-center mb-6 mx-auto"
+         style="width:300px; height:250px; max-width:100%;">
+      <span class="text-gray-500 text-sm">Ad Space (300x250)</span>
+    </div>
+
+    <div class="space-y-5 mb-8">
+
+      <div>
+        <div class="flex justify-between mb-1">
+          <label class="font-semibold text-pink-300">Hue</label>
+          <span id="hueVal" class="text-gray-400 text-sm">180</span>
+        </div>
+        <input type="range" id="sliderH" class="w-full slider-hue" min="0" max="360" value="180">
+      </div>
+
+      <div>
+        <div class="flex justify-between mb-1">
+          <label class="font-semibold text-green-300">Saturation</label>
+          <span id="satVal" class="text-gray-400 text-sm">100</span>
+        </div>
+        <input type="range" id="sliderS" class="w-full slider-sat" min="0" max="200" value="100">
+      </div>
+
+      <div>
+        <div class="flex justify-between mb-1">
+          <label class="font-semibold text-yellow-300">Brightness</label>
+          <span id="brightVal" class="text-gray-400 text-sm">100</span>
+        </div>
+        <input type="range" id="sliderB" class="w-full slider-bright" min="0" max="200" value="100">
+      </div>
+    </div>
+
+    <div class="text-center mb-10">
+      <button id="submitBtn"
+              class="bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500
+                     text-white font-bold text-lg px-10 py-3 rounded-full shadow-lg
+                     transform hover:scale-105 transition-all duration-200 active:scale-95
+                     disabled:from-gray-600 disabled:to-gray-500 disabled:cursor-not-allowed disabled:transform-none">
+        Submit Guess
+      </button>
+    </div>
+
+    <div id="roundResult" class="hidden text-center mb-6">
+      <p class="text-xl font-bold mb-1">Round Score: <span id="roundScore" class="text-yellow-400">0</span> / 100</p>
+      <p id="roundFeedback" class="text-gray-400"></p>
+      <button id="nextBtn"
+              class="mt-3 bg-cyan-500 hover:bg-cyan-600 text-white font-bold px-8 py-2 rounded-full
+                     transform hover:scale-105 transition-all duration-200">
+        Next Round
+      </button>
+    </div>
+
+    <section class="mt-12 text-gray-400 text-sm leading-relaxed space-y-4 border-t border-gray-700 pt-8">
+      <h2 class="text-white text-lg font-bold">What is Toon Tone Unblocked?</h2>
+      <p>Toon Tone is a viral color matching game where you test your memory of childhood cartoon colors. This unblocked version is hosted on a secure network, allowing you to play freely at school classrooms or offices where games are usually blocked. Adjust the Hue, Saturation, and Brightness sliders to reveal the true colors of famous cartoon characters!</p>
+
+      <h2 class="text-white text-lg font-bold">How to play Toon Tone unblocked at school?</h2>
+      <p>Simply adjust the Hue, Saturation, and Brightness sliders until the character's colors look normal, then click submit to check your score! No flash player or installation needed. This game works on Chromebooks, school computers, and any device with a web browser. Play Toon Tone unblocked online for free.</p>
+
+      <h2 class="text-white text-lg font-bold">Is Toon Tone Unblocked safe to play?</h2>
+      <p>Yes! Toon Tone Unblocked is a safe, browser-based game hosted on GitHub Pages. It requires no downloads, no plugins, and no personal information. The game uses only standard web technologies (HTML5, CSS, JavaScript) and is completely free to play. Enjoy the cartoon color matching challenge anywhere!</p>
+
+      <h2 class="text-white text-lg font-bold">What cartoon characters are in Toon Tone?</h2>
+      <p>Toon Tone Unblocked features iconic cartoon characters from beloved shows and movies. Each round presents a different character with distorted colors. Your job is to use the HSB sliders to restore their original colors from memory. The game tests how well you remember the true colors of your favorite toons!</p>
+    </section>
+  </main>
+
+  <div id="gameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-overlay">
+    <div class="bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 text-center shadow-2xl border border-gray-700">
+      <h2 class="text-3xl font-bold mb-2">Game Over!</h2>
+      <p class="text-gray-400 mb-4">Your final score:</p>
+      <p class="text-6xl font-bold text-yellow-400 mb-2"><span id="finalScore">0</span></p>
+      <p class="text-lg text-gray-300 mb-1">out of 1000</p>
+      <p id="finalGrade" class="text-xl mb-6"></p>
+      <div class="bg-gray-800 rounded-lg p-4 mb-6 text-left space-y-2" id="roundSummary"></div>
+      <button id="restartBtn"
+              class="bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500
+                     text-white font-bold text-lg px-10 py-3 rounded-full shadow-lg
+                     transform hover:scale-105 transition-all duration-200">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ====== CHARACTER DATA ======
+    const characters = [
+      {
+        name: "Pikachu",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#4a90d9" rx="12"/><circle cx="150" cy="140" r="80" fill="#f7dc6f"/><ellipse cx="120" cy="120" rx="15" ry="18" fill="#2c3e50"/><ellipse cx="180" cy="120" rx="15" ry="18" fill="#2c3e50"/><circle cx="120" cy="116" r="5" fill="white"/><circle cx="180" cy="116" r="5" fill="white"/><ellipse cx="150" cy="155" rx="8" ry="5" fill="#e74c3c"/><path d="M130 165 Q150 180 170 165" stroke="#2c3e50" stroke-width="3" fill="none"/><polygon points="90,80 110,50 120,90" fill="#f7dc6f"/><polygon points="210,80 190,50 180,90" fill="#f7dc6f"/><polygon points="100,55 110,50 105,70" fill="#8b4513"/><polygon points="200,55 190,50 195,70" fill="#8b4513"/><ellipse cx="80" cy="150" rx="25" ry="15" fill="#f7dc6f"/><ellipse cx="220" cy="150" rx="25" ry="15" fill="#f7dc6f"/><path d="M150 220 L130 280 L150 270 L170 280 Z" fill="#f7dc6f"/><text x="150" y="295" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Pikachu</text></svg>`
+      },
+      {
+        name: "SpongeBob",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#2980b9" rx="12"/><rect x="90" y="60" width="120" height="150" rx="8" fill="#f4d03f"/><rect x="85" y="55" width="130" height="10" rx="3" fill="#d4ac0d"/><circle cx="120" cy="110" r="18" fill="white"/><circle cx="180" cy="110" r="18" fill="white"/><circle cx="120" cy="110" r="10" fill="#3498db"/><circle cx="180" cy="110" r="10" fill="#3498db"/><circle cx="120" cy="108" r="4" fill="#2c3e50"/><circle cx="180" cy="108" r="4" fill="#2c3e50"/><ellipse cx="150" cy="155" rx="25" ry="8" fill="#e74c3c"/><rect x="130" y="155" width="40" height="3" fill="white"/><circle cx="105" cy="140" r="6" fill="#e67e22"/><circle cx="195" cy="145" r="5" fill="#e67e22"/><circle cx="140" cy="165" r="4" fill="#e67e22"/><circle cx="165" cy="170" r="3" fill="#e67e22"/><rect x="100" y="210" width="15" height="40" rx="4" fill="#f4d03f"/><rect x="185" y="210" width="15" height="40" rx="4" fill="#f4d03f"/><rect x="90" y="245" width="25" height="10" rx="3" fill="#2c3e50"/><rect x="185" y="245" width="25" height="10" rx="3" fill="#2c3e50"/><rect x="75" y="130" width="15" height="50" rx="4" fill="white"/><rect x="210" y="130" width="15" height="50" rx="4" fill="white"/><text x="150" y="290" text-anchor="middle" fill="white" font-size="16" font-weight="bold">SpongeBob</text></svg>`
+      },
+      {
+        name: "Shrek",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#27ae60" rx="12"/><ellipse cx="150" cy="150" rx="75" ry="90" fill="#2ecc71"/><ellipse cx="150" cy="80" rx="80" ry="40" fill="#2ecc71"/><ellipse cx="120" cy="130" rx="18" ry="20" fill="white"/><ellipse cx="180" cy="130" rx="18" ry="20" fill="white"/><circle cx="120" cy="132" r="10" fill="#8B4513"/><circle cx="180" cy="132" r="10" fill="#8B4513"/><ellipse cx="150" cy="170" rx="20" ry="12" fill="#1a8c3e"/><ellipse cx="150" cy="165" rx="10" ry="6" fill="#27ae60"/><path d="M120 195 Q150 220 180 195" stroke="#1a8c3e" stroke-width="4" fill="none"/><ellipse cx="110" cy="180" rx="8" ry="4" fill="#1a8c3e"/><ellipse cx="190" cy="180" rx="8" ry="4" fill="#1a8c3e"/><ellipse cx="150" cy="55" rx="65" ry="25" fill="#8B4513"/><path d="M95 60 Q150 20 205 60" fill="#8B4513"/><text x="150" y="280" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Shrek</text></svg>`
+      },
+      {
+        name: "Bart Simpson",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#e74c3c" rx="12"/><ellipse cx="150" cy="160" rx="55" ry="65" fill="#f1c40f"/><path d="M100 100 Q95 60 110 55 Q105 40 120 45 Q120 30 135 40 Q140 25 150 38 Q155 25 165 40 Q175 30 180 45 Q190 40 195 55 Q205 60 200 100" fill="#f1c40f"/><ellipse cx="130" cy="145" rx="16" ry="18" fill="white"/><ellipse cx="170" cy="145" rx="16" ry="18" fill="white"/><circle cx="132" cy="148" r="8" fill="#2c3e50"/><circle cx="172" cy="148" r="8" fill="#2c3e50"/><path d="M135 180 Q150 190 165 180" stroke="#2c3e50" stroke-width="3" fill="none"/><rect x="125" y="220" width="12" height="30" rx="4" fill="#f1c40f"/><rect x="163" y="220" width="12" height="30" rx="4" fill="#f1c40f"/><rect x="115" y="248" width="20" height="8" rx="3" fill="#2c3e50"/><rect x="165" y="248" width="20" height="8" rx="3" fill="#2c3e50"/><rect x="108" y="200" width="10" height="35" rx="3" fill="#f1c40f"/><rect x="182" y="200" width="10" height="35" rx="3" fill="#f1c40f"/><text x="150" y="285" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Bart Simpson</text></svg>`
+      },
+      {
+        name: "Sonic",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#2c3e50" rx="12"/><circle cx="150" cy="140" r="65" fill="#3498db"/><ellipse cx="150" cy="130" rx="70" ry="55" fill="#3498db"/><path d="M80 110 L60 70 L110 100" fill="#3498db"/><path d="M100 95 L85 55 L120 85" fill="#3498db"/><path d="M220 110 L240 70 L190 100" fill="#3498db"/><path d="M200 95 L215 55 L180 85" fill="#3498db"/><circle cx="130" cy="125" r="18" fill="white"/><circle cx="170" cy="125" r="18" fill="white"/><circle cx="133" cy="127" r="10" fill="#2c3e50"/><circle cx="173" cy="127" r="10" fill="#2c3e50"/><circle cx="135" cy="124" r="4" fill="white"/><circle cx="175" cy="124" r="4" fill="white"/><ellipse cx="150" cy="160" rx="15" ry="8" fill="#f5cba7"/><path d="M135 168 Q150 180 165 168" stroke="#2c3e50" stroke-width="2" fill="none"/><ellipse cx="150" cy="215" rx="30" ry="15" fill="white"/><ellipse cx="130" cy="245" rx="15" ry="8" fill="#e74c3c"/><ellipse cx="170" cy="245" rx="15" ry="8" fill="#e74c3c"/><text x="150" y="285" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Sonic</text></svg>`
+      },
+      {
+        name: "Mickey Mouse",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#8e44ad" rx="12"/><circle cx="90" cy="80" r="40" fill="#2c3e50"/><circle cx="210" cy="80" r="40" fill="#2c3e50"/><ellipse cx="150" cy="155" rx="65" ry="70" fill="#f5cba7"/><circle cx="150" cy="130" r="70" fill="#2c3e50"/><ellipse cx="150" cy="140" rx="60" ry="60" fill="#2c3e50"/><ellipse cx="150" cy="155" rx="50" ry="50" fill="#f5cba7"/><ellipse cx="130" cy="140" rx="14" ry="16" fill="#2c3e50"/><ellipse cx="170" cy="140" rx="14" ry="16" fill="#2c3e50"/><circle cx="130" cy="138" r="5" fill="white"/><circle cx="170" cy="138" r="5" fill="white"/><ellipse cx="150" cy="160" rx="12" ry="8" fill="#2c3e50"/><path d="M130 175 Q150 195 170 175" stroke="#c0392b" stroke-width="3" fill="#e74c3c"/><rect x="105" y="220" width="18" height="35" rx="5" fill="#2c3e50"/><rect x="177" y="220" width="18" height="35" rx="5" fill="#2c3e50"/><ellipse cx="95" cy="205" rx="12" ry="25" fill="#2c3e50"/><ellipse cx="205" cy="205" rx="12" ry="25" fill="#2c3e50"/><text x="150" y="285" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Mickey Mouse</text></svg>`
+      },
+      {
+        name: "Snoopy",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#3498db" rx="12"/><ellipse cx="150" cy="170" rx="55" ry="50" fill="white"/><ellipse cx="150" cy="110" rx="45" ry="40" fill="white"/><ellipse cx="100" cy="95" rx="30" ry="20" fill="white"/><circle cx="135" cy="105" r="8" fill="#2c3e50"/><circle cx="135" cy="103" r="3" fill="white"/><ellipse cx="150" cy="125" rx="8" ry="5" fill="#2c3e50"/><path d="M100 85 Q90 60 110 70" stroke="#2c3e50" stroke-width="3" fill="none"/><ellipse cx="150" cy="130" rx="20" ry="10" fill="#f5cba7"/><ellipse cx="120" cy="220" rx="10" ry="20" fill="white"/><ellipse cx="180" cy="220" rx="10" ry="20" fill="white"/><rect x="140" y="50" width="30" height="40" rx="5" fill="#2c3e50"/><ellipse cx="155" cy="50" rx="20" ry="8" fill="#2c3e50"/><text x="150" y="280" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Snoopy</text></svg>`
+      },
+      {
+        name: "Homer Simpson",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#2ecc71" rx="12"/><ellipse cx="150" cy="90" rx="70" ry="40" fill="#f1c40f"/><path d="M80 90 Q80 50 150 45 Q220 50 220 90" fill="#f1c40f"/><path d="M80 90 Q75 130 85 150 Q90 160 100 165" fill="#f1c40f"/><path d="M220 90 Q225 130 215 150 Q210 160 200 165" fill="#f1c40f"/><ellipse cx="150" cy="140" rx="55" ry="55" fill="#f1c40f"/><ellipse cx="125" cy="125" rx="15" ry="18" fill="white"/><ellipse cx="175" cy="125" rx="15" ry="18" fill="white"/><circle cx="127" cy="128" r="8" fill="#2c3e50"/><circle cx="177" cy="128" r="8" fill="#2c3e50"/><ellipse cx="150" cy="165" rx="15" ry="8" fill="#f5cba7"/><path d="M130 180 Q150 195 170 180" stroke="#2c3e50" stroke-width="3" fill="none"/><path d="M115 185 Q150 200 185 185 Q185 195 150 200 Q115 195 115 185" fill="#e74c3c"/><rect x="120" y="220" width="15" height="30" rx="4" fill="#f1c40f"/><rect x="165" y="220" width="15" height="30" rx="4" fill="#f1c40f"/><rect x="110" y="248" width="25" height="8" rx="3" fill="#2c3e50"/><rect x="165" y="248" width="25" height="8" rx="3" fill="#2c3e50"/><text x="150" y="285" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Homer Simpson</text></svg>`
+      },
+      {
+        name: "Mario",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#5dade2" rx="12"/><rect x="100" y="40" width="100" height="35" rx="5" fill="#e74c3c"/><circle cx="145" cy="55" r="8" fill="#f1c40f"/><ellipse cx="150" cy="130" rx="50" ry="50" fill="#f5cba7"/><ellipse cx="125" cy="115" rx="14" ry="16" fill="white"/><ellipse cx="175" cy="115" rx="14" ry="16" fill="white"/><circle cx="127" cy="117" r="8" fill="#2c3e50"/><circle cx="177" cy="117" r="8" fill="#2c3e50"/><ellipse cx="150" cy="140" rx="18" ry="12" fill="#f5cba7"/><path d="M135 150 Q150 165 165 150" stroke="#2c3e50" stroke-width="2" fill="none"/><rect x="105" y="85" width="90" height="15" fill="#8B4513"/><ellipse cx="150" cy="100" rx="55" ry="20" fill="#8B4513"/><ellipse cx="100" cy="115" rx="12" ry="20" fill="#8B4513"/><ellipse cx="200" cy="115" rx="12" ry="20" fill="#8B4513"/><ellipse cx="150" cy="200" rx="35" ry="30" fill="#e74c3c"/><rect x="115" y="190" width="70" height="5" fill="#3498db"/><ellipse cx="150" cy="230" rx="30" ry="15" fill="#3498db"/><rect x="110" y="240" width="18" height="30" rx="5" fill="#8B4513"/><rect x="172" y="240" width="18" height="30" rx="5" fill="#8B4513"/><text x="150" y="290" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Mario</text></svg>`
+      },
+      {
+        name: "Scooby-Doo",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#6c3483" rx="12"/><ellipse cx="150" cy="160" rx="60" ry="70" fill="#8B6914"/><ellipse cx="150" cy="110" rx="55" ry="50" fill="#8B6914"/><ellipse cx="100" cy="80" rx="25" ry="30" fill="#8B6914"/><ellipse cx="200" cy="80" rx="25" ry="30" fill="#8B6914"/><ellipse cx="130" cy="105" rx="14" ry="16" fill="white"/><ellipse cx="170" cy="105" rx="14" ry="16" fill="white"/><circle cx="132" cy="108" r="8" fill="#2c3e50"/><circle cx="172" cy="108" r="8" fill="#2c3e50"/><circle cx="134" cy="105" r="3" fill="white"/><circle cx="174" cy="105" r="3" fill="white"/><ellipse cx="150" cy="130" rx="15" ry="10" fill="#2c3e50"/><path d="M135 140 Q150 160 165 140" stroke="#c0392b" stroke-width="4" fill="none"/><ellipse cx="150" cy="155" rx="25" ry="12" fill="#D2B48C"/><circle cx="140" cy="152" r="3" fill="#8B6914"/><circle cx="150" cy="148" r="3" fill="#8B6914"/><circle cx="160" cy="152" r="3" fill="#8B6914"/><ellipse cx="115" cy="230" rx="12" ry="20" fill="#8B6914"/><ellipse cx="185" cy="230" rx="12" ry="20" fill="#8B6914"/><ellipse cx="150" cy="240" rx="8" ry="15" fill="#4a2c0a"/><text x="150" y="285" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Scooby-Doo</text></svg>`
+      }
+    ];
+
+    // ====== GAME STATE ======
+    let gameCharacters = []; 
+    let currentRound = 0;
+    let totalScore = 0;
+    let roundScores = [];
+    let targetH = 0, targetS = 100, targetB = 100; 
+    let isRoundActive = false;
+    let currentImgObjectURL = null;
+    let countdownInterval = null;
+
+    // ====== DOM ELEMENTS ======
+    const gameImg = document.getElementById('gameImg');
+    const sliderH = document.getElementById('sliderH');
+    const sliderS = document.getElementById('sliderS');
+    const sliderB = document.getElementById('sliderB');
+    const hueVal = document.getElementById('hueVal');
+    const satVal = document.getElementById('satVal');
+    const brightVal = document.getElementById('brightVal');
+    const roundNum = document.getElementById('roundNum');
+    const totalScoreEl = document.getElementById('totalScore');
+    const submitBtn = document.getElementById('submitBtn');
+    const roundResult = document.getElementById('roundResult');
+    const roundScoreEl = document.getElementById('roundScore');
+    const roundFeedback = document.getElementById('roundFeedback');
+    const nextBtn = document.getElementById('nextBtn');
+    const gameModal = document.getElementById('gameModal');
+    const finalScoreEl = document.getElementById('finalScore');
+    const finalGrade = document.getElementById('finalGrade');
+    const roundSummary = document.getElementById('roundSummary');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // ====== UTILITY ======
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(rand(min, max + 1));
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ====== GAME LOGIC ======
+    function setControlsDisabled(disabled) {
+      sliderH.disabled = disabled;
+      sliderS.disabled = disabled;
+      sliderB.disabled = disabled;
+      submitBtn.disabled = disabled;
+    }
+
+    function generateTarget() {
+      targetH = rand(30, 330);
+      do { targetS = randInt(40, 160); } while (Math.abs(targetS - 100) < 15);
+      do { targetB = randInt(50, 150); } while (Math.abs(targetB - 100) < 15);
+
+      sliderH.value = randInt(0, 360);
+      sliderS.value = randInt(0, 200);
+      sliderB.value = randInt(0, 200);
+
+      updateFilter();
+    }
+
+    function updateFilter() {
+      const h = parseInt(sliderH.value);
+      const s = parseInt(sliderS.value);
+      const b = parseInt(sliderB.value);
+
+      hueVal.textContent = h;
+      satVal.textContent = s;
+      brightVal.textContent = b;
+
+      // 如果当前是主动答题状态，才应用纠偏滤镜；记忆阶段保持 none 滤镜
+      if (isRoundActive) {
+        const current_H = h - targetH;
+        const current_S = (s / targetS) * 100;
+        const current_B = (b / targetB) * 100;
+        gameImg.style.filter = `hue-rotate(${current_H}deg) saturate(${current_S}%) brightness(${current_B}%)`;
+      } else {
+        gameImg.style.filter = 'none';
+      }
+    }
+
+    function calculateScore() {
+      const h = parseInt(sliderH.value);
+      const s = parseInt(sliderS.value);
+      const b = parseInt(sliderB.value);
+
+      let hDiff = Math.abs(h - targetH);
+      if (hDiff > 180) hDiff = 360 - hDiff;
+      const hError = hDiff / 180;
+
+      const sError = Math.abs(s - targetS) / 200;
+      const bError = Math.abs(b - targetB) / 200;
+
+      const hScore = Math.max(0, 33 - hError * 33);
+      const sScore = Math.max(0, 34 - sError * 34);
+      const bScore = Math.max(0, 33 - bError * 33);
+
+      return Math.round(hScore + sScore + bScore);
+    }
+
+    function getFeedback(score) {
+      if (score >= 95) return "Perfect! You really know your toons!";
+      if (score >= 80) return "Great eye for color!";
+      if (score >= 60) return "Not bad! Getting closer!";
+      if (score >= 40) return "Keep trying, you're getting warmer!";
+      return "Maybe rewatch some cartoons?";
+    }
+
+    function startRound() {
+      if (currentRound >= 10) {
+        showGameOver();
+        return;
+      }
+
+      // 阶段 1：进入 3 秒原图记忆模式
+      isRoundActive = false;
+      setControlsDisabled(true); // 禁用所有控制组件
+      gameImg.style.filter = 'none'; // 确保显示原图
+      roundNum.textContent = currentRound + 1;
+      roundResult.classList.add('hidden');
+      submitBtn.classList.remove('hidden');
+
+      const char = gameCharacters[currentRound];
+      
+      if (currentImgObjectURL) {
+        URL.revokeObjectURL(currentImgObjectURL);
+      }
+      
+      const svgBlob = new Blob([char.svg], { type: 'image/svg+xml' });
+      currentImgObjectURL = URL.createObjectURL(svgBlob);
+      gameImg.src = currentImgObjectURL;
+      gameImg.alt = `${char.name} cartoon character`;
+
+      // 按钮上的倒计时交互
+      let timeLeft = 3;
+      submitBtn.textContent = `Memorize Colors! ${timeLeft}s`;
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          submitBtn.textContent = `Memorize Colors! ${timeLeft}s`;
+        } else {
+          clearInterval(countdownInterval);
+          
+          // 阶段 2：3秒时间到，突然污染颜色，开始答题
+          isRoundActive = true;
+          setControlsDisabled(false); // 解锁滑块和按钮
+          submitBtn.textContent = "Submit Guess";
+          generateTarget(); // 乱序污染图片
+        }
+      }, 1000);
+    }
+
+    function submitGuess() {
+      if (!isRoundActive) return;
+      isRoundActive = false;
+
+      const score = calculateScore();
+      roundScores.push(score);
+      totalScore += score;
+      totalScoreEl.textContent = totalScore;
+
+      roundScoreEl.textContent = score;
+      roundFeedback.textContent = getFeedback(score);
+      roundResult.classList.remove('hidden');
+      submitBtn.classList.add('hidden');
+
+      // 强行吸附正确答案进行对账
+      gameImg.style.filter = 'none'; // 直接将滤镜清空，使其百分百恢复原色进行对比
+      sliderH.value = Math.round(targetH);
+      sliderS.value = Math.round(targetS);
+      sliderB.value = Math.round(targetB);
+      
+      // 更新数值显示
+      hueVal.textContent = sliderH.value;
+      satVal.textContent = sliderS.value;
+      brightVal.textContent = sliderB.value;
+    }
+
+    function nextRound() {
+      currentRound++;
+      startRound();
+    }
+
+    function showGameOver() {
+      finalScoreEl.textContent = totalScore;
+
+      let grade = '';
+      if (totalScore >= 900) grade = 'Color Master!';
+      else if (totalScore >= 700) grade = 'Sharp Eyes!';
+      else if (totalScore >= 500) grade = 'Getting There!';
+      else if (totalScore >= 300) grade = 'Keep Practicing!';
+      else grade = 'Maybe Try Again?';
+      finalGrade.textContent = grade;
+
+      let summaryHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const charName = gameCharacters[i].name;
+        const score = roundScores[i] || 0;
+        const barWidth = score;
+        const barColor = score >= 80 ? 'bg-green-500' : score >= 50 ? 'bg-yellow-500' : 'bg-red-500';
+        summaryHTML += `
+          <div class="flex items-center gap-2 text-sm">
+            <span class="w-28 text-gray-300 truncate">${charName}</span>
+            <div class="flex-1 bg-gray-700 rounded-full h-3 overflow-hidden">
+              <div class="${barColor} h-full rounded-full score-fill" style="width:${barWidth}%"></div>
+            </div>
+            <span class="w-10 text-right text-gray-400">${score}</span>
+          </div>
+        `;
+      }
+      roundSummary.innerHTML = summaryHTML;
+
+      gameModal.classList.remove('hidden');
+    }
+
+    function restartGame() {
+      currentRound = 0;
+      totalScore = 0;
+      roundScores = [];
+      totalScoreEl.textContent = '0';
+      gameModal.classList.add('hidden');
+
+      gameCharacters = shuffleArray(characters);
+      startRound();
+    }
+
+    // ====== EVENT LISTENERS ======
+    sliderH.addEventListener('input', updateFilter);
+    sliderS.addEventListener('input', updateFilter);
+    sliderB.addEventListener('input', updateFilter);
+
+    submitBtn.addEventListener('click', submitGuess);
+    nextBtn.addEventListener('click', nextRound);
+    restartBtn.addEventListener('click', restartGame);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (isRoundActive) submitGuess();
+        else if (!roundResult.classList.contains('hidden')) nextRound();
+      }
+    });
+
+    // ====== INIT ======
+    gameCharacters = shuffleArray(characters); 
+    startRound();
+  </script>
+
+</body>
+</html>
